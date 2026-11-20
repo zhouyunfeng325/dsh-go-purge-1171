@@ -239,13 +239,26 @@ bash local/verify-fresh-install.sh   # 干净机验收（发布前必跑）
 
 ## 关于作者
 
-<img src="https://raw.githubusercontent.com/lingsmallcode2/dsh-go-unrestricted/main/assets/douyin-home.webp" width="200" align="right">
+<img src="docs/brand/douyin-profile-sm.png" width="300" align="right">
 
 一个人维护：跟宿主版本、修锚点、补引擎层、写面板。没有团队、没有赞助、不收钱。
 
-抖音：**LingSmall** —— 插件的新特性、宿主适配的第一手情况都发在那里。
+**抖音：LingSmall** —— 插件的新特性、宿主适配的第一手情况都发在那里。
+遇到问题也可以直接在评论区问，比开 issue 快。
 
 <br clear="right">
+
+---
+
+## 交流群
+
+<img src="docs/brand/community-group-sm.png" width="420">
+
+**DSHGO 交流群** · 群号 `903327163`
+
+手机上的本地 AI 执行引擎，主要聊：破甲引擎安装与配置、插件与原生面板、手机操控自动化、常见报错排查、版本更新。
+
+提问不设门槛，广告与拉人刷屏请止步。
 
 ---
 
