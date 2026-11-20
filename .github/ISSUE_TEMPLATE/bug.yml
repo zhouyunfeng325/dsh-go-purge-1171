@@ -1,0 +1,74 @@
+name: 装不上 / 不生效
+description: 安装失败、面板不出现、模型还是拒答
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先看这两处，八成能自己解决：
+        - **面板不出现** → 完全退出 App 再打开（宿主只在启动时加载插件）
+        - **模型还是拒答** → 模式切到「无限制模式」或「红队模式」，破甲只在自带模式里注入
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 一句话说清现象。比如「装完重启了，输入框上方没有破甲条幅」
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期望的
+      description: 本来应该是什么样
+    validations:
+      required: false
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 破甲版本
+      description: 面板「维护」段能看到，或跑 `node -e "console.log(require('/root/.dsh/dsh-go/plugins/dsh-go-unrestricted/package.json').version)"`
+      placeholder: 1.7.69
+    validations:
+      required: true
+
+  - type: input
+    id: host-version
+    attributes:
+      label: 宿主版本
+      description: dsh-go App 里 设置 → 关于 能看到，形如 0.2.2-rc.1
+      placeholder: 0.2.2-rc.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options:
+        - Android proot（dsh-go 手机版）
+        - 桌面 Linux
+        - 桌面 macOS
+        - 其他 / 不确定
+    validations:
+      required: true
+
+  - type: textarea
+    id: selfcheck
+    attributes:
+      label: 自检输出（可选但很有用）
+      description: 在面板「体检」段看，或跑 `node /root/.dsh/dsh-go/plugins/dsh-go-unrestricted/lib/engine.js selfcheck`
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 安装日志（可选）
+      description: 重跑安装器时加 `2>&1 | tee /tmp/install.log`，把报错那几行贴上来。**贴之前删掉 IP、路径里的用户名、token**
+      render: shell
+    validations:
+      required: false
