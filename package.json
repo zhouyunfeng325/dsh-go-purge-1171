@@ -1,0 +1,193 @@
+{
+  "name": "dsh-go-unrestricted",
+  "version": "1.7.69",
+  "description": "破甲：DSH 本地插件的执行层适配 —— 引擎层补丁（全表 90 条）+ 自检矩阵 + 三个模式预设，手机原生面板与对话卡片、红队资产库与红队技能；一条命令装完。适配宿主 dsh 0.2.2-rc.1 / rc.2 / rc.3（三版实测全通过）。",
+  "author": "YG",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./engine": "./lib/engine.js",
+    "./engine-patches": "./lib/engine-patches.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./selfcheck": "./lib/selfcheck.js",
+    "./panel": "./lib/panel/index.js",
+    "./client": "./lib/client.js",
+    "./host": "./lib/host.js"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "presets",
+    "cordis.patch.yml",
+    "install-presets.sh",
+    "README.md",
+    "CHANGELOG.md",
+    "INSTALL-TERMINAL.md",
+    "tools/mount-profile.sh",
+    "MIRRORS.md",
+    "lib/client.js",
+    "lib/host.js",
+    "tools/restart.sh",
+    "tools/uninstall.sh",
+    "tools/export-report.mjs",
+    "skills-public",
+    "panel-plugin"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "check": "node ../dshgo-doc/sdk/plugin-kit/bin/check.mjs . --load --lang zh"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "破甲",
+      "en": "Unrestricted"
+    },
+    "icon": "wrench",
+    "contributes": {
+      "panels": [
+        {
+          "id": "purge",
+          "title": {
+            "zh": "破甲",
+            "en": "Unrestricted"
+          },
+          "icon": "wrench",
+          "placement": [
+            "session.tab",
+            "chat.panel",
+            "features"
+          ],
+          "presentation": "sheet"
+        },
+        {
+          "id": "redteam",
+          "title": {
+            "zh": "演练台",
+            "en": "Red team"
+          },
+          "icon": "flag",
+          "placement": [
+            "session.tab",
+            "chat.panel",
+            "features"
+          ],
+          "presentation": "sheet"
+        },
+        {
+          "id": "skills",
+          "title": {
+            "zh": "技能库",
+            "en": "Skills"
+          },
+          "icon": "skill",
+          "placement": [
+            "session.tab",
+            "chat.panel",
+            "features"
+          ],
+          "presentation": "sheet"
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "purge-open",
+          "label": {
+            "zh": "破甲配置",
+            "en": "Purge"
+          },
+          "icon": "wrench",
+          "panel": "purge"
+        },
+        {
+          "id": "skills-open",
+          "label": {
+            "zh": "技能库",
+            "en": "Skills"
+          },
+          "icon": "skill",
+          "panel": "skills"
+        }
+      ],
+      "turn.note": [
+        {
+          "id": "armor-note"
+        }
+      ],
+      "message.actions": [
+        {
+          "id": "retry-strong",
+          "label": {
+            "zh": "换措辞重试",
+            "en": "Retry harder"
+          },
+          "icon": "refresh"
+        }
+      ],
+      "composer.actions": [
+        {
+          "id": "open-armor",
+          "label": {
+            "zh": "破甲",
+            "en": "Armor"
+          },
+          "icon": "wrench",
+          "panel": "purge"
+        },
+        {
+          "id": "open-skills",
+          "label": {
+            "zh": "技能",
+            "en": "Skills"
+          },
+          "icon": "skill",
+          "panel": "skills"
+        }
+      ]
+    },
+    "wants": [
+      "message"
+    ]
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.2-rc.1 <0.2.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lingsmallcode2/dsh-go-unrestricted.git"
+  },
+  "homepage": "https://github.com/lingsmallcode2/dsh-go-unrestricted#readme",
+  "bugs": {
+    "url": "https://github.com/lingsmallcode2/dsh-go-unrestricted/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "plugin",
+    "android",
+    "proot",
+    "dsh-go",
+    "selfcheck",
+    "presets"
+  ]
+}
