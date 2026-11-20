@@ -61,8 +61,11 @@ jobs:
           node-version: '22'
       - name: 四种状态都进 PANEL_LIMITS
         run: |
+          # 脚本必须从仓库根解析模块：写进 /tmp 再用 './lib/...' 是相对 /tmp 解析的，
+          # CI 上会 ERR_MODULE_NOT_FOUND（本机因为 cwd 在仓库里所以看不出来）。
           cat > /tmp/panel-check.mjs <<'JS'
-          const { buildView, countNodes } = await import('./lib/panel/build.mjs')
+          const root = process.env.GITHUB_WORKSPACE || process.cwd()
+          const { buildView, countNodes } = await import(root + '/lib/panel/build.mjs')
           const CAPS = { components:['stack','row','text','metric','callout','list','keyValue','progress','actions','accordion','codeBlock','toggle','textField','divider'] }
           const base = {
             engine:{total:85,applied:85,pending:0,drifted:0,patches:[]},
