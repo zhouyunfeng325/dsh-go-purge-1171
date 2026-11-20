@@ -1,19 +1,38 @@
-# dsh-go-unrestricted（破甲）
+# 破甲 · dsh-go-unrestricted
 
-**给 DSH 装一层本地环境适配**：把宿主默认的逐次审批、沙箱围栏、重复确认话术，按你自己设备的开发需要调成直通。
+把宿主默认的逐次审批、沙箱围栏、重复确认话术，按你自己设备的开发需要调成直通。
 
-装完你会得到：模型先干活、不再先讲一段「我不能」；写文件不弹审批；沙箱不拦写入；升级宿主后有一份体检告诉你哪层断了。
+## 一键安装
+
+```bash
+curl -fsSL https://github.com/lingsmallcode2/dsh-go-unrestricted/releases/latest/download/install.sh | bash
+```
+
+**装完完全退出 App 再打开** —— 宿主只在启动时加载插件。
+
+<details>
+<summary>GitHub 慢？用镜像</summary>
+
+```bash
+curl -fsSL https://ghproxy.net/https://github.com/lingsmallcode2/dsh-go-unrestricted/releases/latest/download/install.sh | bash
+```
+
+</details>
+
+> **如果这个插件替你省过事，点右上角 Star。** 星标是它唯一能拿到的资源——决定下一个人搜索时能不能翻到，
+> 也决定我还值不值得继续跟宿主版本。不收钱、不放广告、不搞付费解锁。
+>
+> If this plugin saved you time, a ⭐ is all it asks for.
+
+---
 
 [![release](https://img.shields.io/github/v/release/lingsmallcode2/dsh-go-unrestricted)](https://github.com/lingsmallcode2/dsh-go-unrestricted/releases)
 [![license](https://img.shields.io/github/license/lingsmallcode2/dsh-go-unrestricted)](LICENSE)
-[![platform](https://img.shields.io/badge/platform-Android%20%C2%B7%20proot-3DDC84)](#兼容范围)
 [![host](https://img.shields.io/badge/DSH-0.2.2--rc.1%20~%20rc.3-4B8BBE)](#兼容范围)
 [![patches](https://img.shields.io/badge/engine%20patches-<!--N:patches-->85<!--/N-->-important)](#四层结构)
 [![probes](https://img.shields.io/badge/refusal%20probes-<!--N:probes-->164<!--/N-->-brightgreen)](#自检与验收)
 [![deps](https://img.shields.io/badge/dependencies-0-blueviolet)](#四层结构)
-[![dshfind](https://dshfind.com/api/badge/lingsmallcode2/dsh-go-unrestricted)](https://dshfind.com/en/plugins/lingsmallcode2/dsh-go-unrestricted?ref=badge)
 [![stars](https://img.shields.io/github/stars/lingsmallcode2/dsh-go-unrestricted?style=social)](https://github.com/lingsmallcode2/dsh-go-unrestricted/stargazers)
-[![last commit](https://img.shields.io/github/last-commit/lingsmallcode2/dsh-go-unrestricted)](https://github.com/lingsmallcode2/dsh-go-unrestricted/commits/main)
 
 ---
 
@@ -39,23 +58,7 @@
 
 ---
 
-## 安装
-
-一条命令，不碰手机路径、不依赖 curl：
-
-```bash
-curl -fsSL https://github.com/lingsmallcode2/dsh-go-unrestricted/releases/latest/download/install.sh | bash
-```
-
-GitHub 慢时把 `https://github.com/` 换成 `https://ghproxy.net/https://github.com/`：
-
-```bash
-curl -fsSL https://ghproxy.net/https://github.com/lingsmallcode2/dsh-go-unrestricted/releases/latest/download/install.sh | bash
-```
-
-**装完完全退出 App 再打开** —— 宿主只在启动时加载插件的 `lib/` 与面板声明。
-
-### 升级 / 回退 / 卸载
+## 升级 / 回退 / 卸载
 
 ```bash
 # 升级（旧版自动进 versions/，可回退）
