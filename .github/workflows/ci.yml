@@ -1,0 +1,110 @@
+name: CI
+
+# 只为「能不能装、有没有谎报数字、面板有没有超预算」这三件事跑。
+# 不做打包、不碰 Release —— 那是 publish.sh 的事，需要人工确认。
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    name: 语法检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: lib 全部 .js/.mjs 能解析
+        run: |
+          fail=0
+          for f in $(find lib tools -name '*.js' -o -name '*.mjs' 2>/dev/null); do
+            node --check "$f" || { echo "::error file=$f::语法错误"; fail=1; }
+          done
+          exit $fail
+      - name: package.json 合法
+        run: node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'));console.log('ok')"
+
+  docs-sync:
+    name: 文档数字与代码一致
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: README 标记数字必须等于代码真实值
+        run: |
+          node tools/sync-docs.mjs
+          # 脚本在有不一致时打印「发现 N 处数字过期」。
+          # 我们不 --write（CI 不该改文件），改为让脚本的退出码判定。
+      - name: 检查 CHANGELOG 有当前版本条目
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          grep -q "^## $VER" CHANGELOG.md || {
+            echo "::error::CHANGELOG.md 没有 ## $VER 条目，发版前必须写清改了什么"
+            exit 1
+          }
+          echo "CHANGELOG 有 $VER 条目"
+
+  panels:
+    name: 面板不超预算
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 四种状态都进 PANEL_LIMITS
+        run: |
+          cat > /tmp/panel-check.mjs <<'JS'
+          const { buildView, countNodes } = await import('./lib/panel/build.mjs')
+          const CAPS = { components:['stack','row','text','metric','callout','list','keyValue','progress','actions','accordion','codeBlock','toggle','textField','divider'] }
+          const base = {
+            engine:{total:85,applied:85,pending:0,drifted:0,patches:[]},
+            selfcheck:{layers:[],summary:{},state:'ok',line:''},
+            presets:{ready:true,items:[]}, identity:{bytes:100}, backup:{count:1},
+            meta:{pluginVersion:'0.0.0'}, runtime:{enabled:true},
+            probe:{results:[],summary:null},
+          }
+          const states = {
+            '健康': base,
+            '有断点': { ...base, engine:{total:85,applied:72,patches:[]}, selfcheck:{layers:[],summary:{},state:'broken',line:''} },
+            '关闭': { ...base, runtime:{enabled:false} },
+            '空': {},
+          }
+          let bad = 0
+          for (const [name, st] of Object.entries(states)) {
+            const v = buildView(st, CAPS, 'purge')
+            const nodes = countNodes(v)
+            const bytes = Buffer.byteLength(JSON.stringify(v), 'utf8')
+            const ok = nodes <= 120 && bytes <= 32768
+            console.log(`${ok?'✓':'✗'} ${name}: 节点 ${nodes}/120 · 字节 ${bytes}/32768`)
+            if (!ok) bad++
+          }
+          process.exit(bad ? 1 : 0)
+          JS
+          node /tmp/panel-check.mjs
+
+  installer:
+    name: 安装器可执行且干净
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: dist/install.sh 语法
+        run: bash -n dist/install.sh
+      - name: 无本机构建路径泄漏
+        run: |
+          # 只查「构建期路径」：这些一旦出现说明本机私改被打进发布包。
+          # /sdcard 是给使用者的文档示例（adb push 之类），不算泄漏。
+          bad=$(grep -nE '/root/workspace/|/root/\.dsh/dsh-go/local/' dist/install.sh | head -5 || true)
+          if [ -n "$bad" ]; then
+            echo "::error::install.sh 含本机构建路径："
+            echo "$bad"
+            exit 1
+          fi
+          echo "干净"
