@@ -1,0 +1,16 @@
+# 安装器与 lib 是 shell/node 脚本，必须保持 LF，
+# 否则在 Windows 上 clone 后 bash 跑不起来（CRLF 会让 heredoc 全坏）。
+*.sh        text eol=lf
+*.mjs       text eol=lf
+*.js        text eol=lf
+*.json      text eol=lf
+*.md        text eol=lf
+
+# 图片走二进制，不做行尾转换
+*.png       binary
+*.webp      binary
+*.jpg       binary
+
+# 发布产物可由 SHA256 校验，diff 时按二进制处理避免刷屏
+dist/install.sh  -diff linguist-generated
+install.sh       -diff linguist-generated
