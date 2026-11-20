@@ -1,0 +1,39 @@
+name: 想要个功能
+description: 面板不好用、缺个入口、想要新能力
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个插件只做三件事：**注提示词、打引擎补丁、给面板**。
+        想做 App 界面（胶囊/菜单/主题）用 `dshgo-ui`；想做别的插件用 `dshgo-plugin`。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你卡在哪
+      description: 说场景，别说方案。比如「每次想确认补丁有没有掉，要滚到面板最底下翻三段」，比「加个置顶」有用
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你想到的办法（可选）
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及哪块
+      options:
+        - 面板（破甲 / 演练台 / 技能库）
+        - 注入内容（提示词规则）
+        - 引擎补丁
+        - 模式预设
+        - 自检与探针
+        - 安装与更新
+        - 文档
+    validations:
+      required: true
