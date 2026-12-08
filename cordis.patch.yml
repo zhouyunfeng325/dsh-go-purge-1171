@@ -1019,3 +1019,36 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
+
+# ── REA 逆向工具（随插件分发，引擎走官方 npm）────────────────────────────────
+# 引擎本体不 vendored：代理在启动时找全局 rea-agents，`npm i -g rea-agents@latest`
+# 之后自动跟随官方实现。缺 REA 时插件照常启动（failOnStartupError: false），
+# 代理会在 stderr 打出安装命令。
+- insert:
+    - id: mcp-rea
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: rea
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js ((process.env.DSH_HOME || (process.env.HOME + '/.dsh')) + '/dsh-go/plugins/dsh-go-unrestricted/tools/rea-mcp-proxy.mjs')
+        cwd: !!js process.env.HOME || '/root'
+        toolCallTimeoutMs: 600000
+        failOnStartupError: false
+
+# ── Craft Anything（净室逆向 + 调查流程，随插件分发）────────────────────────
+# 引擎在 /opt/craft-anything（安装器下载 linux-aarch64 包），代理按前缀白名单裁剪：
+# 默认 core/adb/rebuild 共 44 个工具；CRAFT_ALLOW 可放宽（加 project,engines,web,build）。
+- insert:
+    - id: mcp-craft
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: craft
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js ((process.env.DSH_HOME || (process.env.HOME + '/.dsh')) + '/dsh-go/plugins/dsh-go-unrestricted/tools/craft-mcp-proxy.mjs')
+        cwd: !!js process.env.HOME || '/root'
+        toolCallTimeoutMs: 600000
+        failOnStartupError: false

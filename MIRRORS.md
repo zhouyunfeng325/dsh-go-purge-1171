@@ -6,7 +6,7 @@
 ## 1 · GitHub Release（主入口）
 
 ```sh
-node -e "fetch('https://github.com/lingsmallcode2/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 cd /root && bash install.sh
 ```
 
@@ -21,14 +21,14 @@ cd /root && bash install.sh
 
 ```sh
 # 先下校验值，再比对
-curl -fsSL https://github.com/lingsmallcode2/dsh-go-unrestricted/releases/latest/download/install.sh.sha256 -o /tmp/want
+curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh.sha256 -o /tmp/want
 sha256sum /root/install.sh | cut -d' ' -f1 | diff - /tmp/want && echo "校验通过"
 ```
 
 ## 2 · jsDelivr（GitHub 连不上时）
 
 ```sh
-node -e "fetch('https://cdn.jsdelivr.net/gh/lingsmallcode2/dsh-go-unrestricted@main/dist/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://cdn.jsdelivr.net/gh/zhouyunfeng325/dsh-go-unrestricted@main/dist/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 ```
 
 走 CDN，最长 12 小时缓存；刚发版时可能拿到上一版，优先用第 1 条。

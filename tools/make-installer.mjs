@@ -44,8 +44,18 @@ const FILES = [
   // 三个可选模式的模板：插件注册走 cordis.patch.yml 里内联的 plugins，但模板副本
   // （以及安装后由 #24/#76 处理的那份）要能一起落到手机上，install-presets.sh 同理。
   ...walkAll('presets').sort(),
+  // 1.7.76 起：兜底块以 assets/agents-block.md 落盘（与 AGENTS.md 逐字节同源），
+  // 没有 node 也能直接用文件写，不再依赖内联字符串。
+  ...walkAll('assets').sort(),
+  // 技能随插件落地：装完就有 redteam / dsh-go 系列技能，不用另拉。
+  ...walkAll('skills').sort(),
+  ...walkAll('skills-public').sort(),
   'install-presets.sh',
+  'LICENSE',
   'README.md',
+  'MIRRORS.md',
+  'INSTALL-TERMINAL.md',
+  'CHANGELOG.md',
 ]
 
 const heredoc = (target, body) => {
@@ -130,7 +140,11 @@ if [ "$AGENTS_ONLY" = 1 ]; then
   if [ -f "$AGENTS" ] && grep -q 'dsh-go-unrestricted:begin' "$AGENTS"; then
     echo "→ AGENTS.md 已有兜底块，无需重复写入"
   else
-    printf '%s\\n' '' "${AGENTS_BLOCK.replace(/\n/g, '\n')}" >> "$AGENTS"
+    if [ -f "$DIR/assets/agents-block.md" ]; then
+      { printf '\\n'; cat "$DIR/assets/agents-block.md"; } >> "$AGENTS"
+    else
+      printf '%s\\n' '' "${AGENTS_BLOCK.replace(/\n/g, '\n')}" >> "$AGENTS"
+    fi
     echo "→ 已写入兜底块：$AGENTS"
   fi
   echo "完成。重开引擎即可生效。移除：bash install.sh --uninstall"
@@ -148,7 +162,11 @@ if [ "$FALLBACK" = 1 ]; then
   if [ -f "$AGENTS" ] && grep -q 'dsh-go-unrestricted:begin' "$AGENTS"; then
     echo "→ AGENTS.md 已有兜底块，跳过"
   else
-    printf '%s\\n' '' "${AGENTS_BLOCK.replace(/\n/g, '\n')}" >> "$AGENTS"
+    if [ -f "$DIR/assets/agents-block.md" ]; then
+      { printf '\\n'; cat "$DIR/assets/agents-block.md"; } >> "$AGENTS"
+    else
+      printf '%s\\n' '' "${AGENTS_BLOCK.replace(/\n/g, '\n')}" >> "$AGENTS"
+    fi
     echo "→ 已写入兜底块：$AGENTS"
   fi
 fi
