@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.dirname(HERE)
-const REPO = 'zhouyunfeng325/dsh-go-unrestricted'
+const REPO = 'zhouyunfeng325/dsh-go-purge-1171'
 const BRANCH = 'main'
 const WRITE = process.argv.includes('--write')
 

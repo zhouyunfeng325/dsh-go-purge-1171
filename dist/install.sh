@@ -368,7 +368,9 @@ cat > "$DIR/package.json" <<'__DSHGO__DIR_PACKAGE_JSON__'
     "tools/uninstall.sh",
     "tools/export-report.mjs",
     "skills-public",
-    "panel-plugin"
+    "panel-plugin",
+    "assets",
+    "LICENSE"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -505,11 +507,11 @@ cat > "$DIR/package.json" <<'__DSHGO__DIR_PACKAGE_JSON__'
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/zhouyunfeng325/dsh-go-unrestricted.git"
+    "url": "https://github.com/zhouyunfeng325/dsh-go-purge-1171.git"
   },
-  "homepage": "https://github.com/zhouyunfeng325/dsh-go-unrestricted#readme",
+  "homepage": "https://github.com/zhouyunfeng325/dsh-go-purge-1171#readme",
   "bugs": {
-    "url": "https://github.com/zhouyunfeng325/dsh-go-unrestricted/issues"
+    "url": "https://github.com/zhouyunfeng325/dsh-go-purge-1171/issues"
   },
   "keywords": [
     "dsh",
@@ -15865,8 +15867,8 @@ function patchSection(state, maxRows = PATCH_ROW_LIMIT) {
 // ── 段：安装 / 分享 ────────────────────────────────────────────────────────
 // 痛点：Release 说明里给的是「装好之后的路径」，没装过的人照抄必然失败。
 // 这一段只放一条能直接跑的命令，并说清它为什么能跑（install.sh 自包含、不依赖位置）。
-const INSTALL_CMD = 'curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash'
-const INSTALL_CMD_MIRROR = 'curl -fsSL https://ghproxy.net/https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash'
+const INSTALL_CMD = 'curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash'
+const INSTALL_CMD_MIRROR = 'curl -fsSL https://ghproxy.net/https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash'
 
 // ══ 新信息架构：3 段 + 顶栏判定 ═══════════════════════════════════════════
 //
@@ -16066,9 +16068,9 @@ function maintSection(state) {
 
   kids.push(textNode('**新手三步**：① App 侧边抽屉找「终端」（找不到就在对话里问 AI「帮我打开终端」）→ ② 粘贴下面命令回车，等 10–30 秒跑完 → ③ **完全退出 App 重开，开一个新对话**（引擎只在启动时加载，旧对话不带新注入；新对话问「破甲是什么版本」能答即成）。'))
   kids.push(textNode('**重装 / 升级**（一条命令，不碰手机路径；GitHub 慢就把 `https://github.com/` 换成 `https://ghproxy.net/https://github.com/`）：'))
-  kids.push(node('codeBlock', { code: 'curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash' }))
+  kids.push(node('codeBlock', { code: 'curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash' }))
   kids.push(textNode('报 `curl: command not found`（全新环境常见）就换这条，dsh-go 自带 python3，零依赖：'))
-  kids.push(node('codeBlock', { code: 'python3 -c \'import urllib.request as u;print(u.urlopen("https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh").read().decode())\' | bash' }))
+  kids.push(node('codeBlock', { code: 'python3 -c \'import urllib.request as u;print(u.urlopen("https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh").read().decode())\' | bash' }))
   kids.push(textNode('回退：结尾换成 `| bash -s -- --rollback 1.7.68`；卸载：`--uninstall`。装完**完全退出 App 再打开、开新对话**，否则不会重新加载。'))
 
   return section(`维护 · ${needFix ? '需处理' : '无需处理'}`, kids, {
@@ -18471,8 +18473,8 @@ cat > "$DIR/lib/panel/update-check.js" <<'__DSHGO__DIR_LIB_PANEL_UPDATE_CHECK_JS
  * 1.7.65 起发布通道从对象存储迁到 GitHub Release，这里跟着改；未鉴权接口按 IP 限 60 次/小时，
  * 有 10 分钟缓存兜底。
  */
-const RELEASES_URL = 'https://api.github.com/repos/zhouyunfeng325/dsh-go-unrestricted/releases/latest'
-const RELEASES_PAGE = 'https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest'
+const RELEASES_URL = 'https://api.github.com/repos/zhouyunfeng325/dsh-go-purge-1171/releases/latest'
+const RELEASES_PAGE = 'https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest'
 const TTL_MS = 10 * 60 * 1000
 const TIMEOUT_MS = 3000
 
@@ -38683,7 +38685,7 @@ import { checkOnlineVersion } from './panel/update-check.js'
 import { ROOT, currentVersion } from './buildinfo.js'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const REPO = 'zhouyunfeng325/dsh-go-unrestricted'
+const REPO = 'zhouyunfeng325/dsh-go-purge-1171'
 const MIRRORS = [
   `https://github.com/${REPO}/releases/download`,
   `https://ghproxy.net/https://github.com/${REPO}/releases/download`,
@@ -51252,13 +51254,13 @@ cat > "$DIR/README.md" <<'__DSHGO__DIR_README_MD__'
 3. **重启 + 开新对话** —— 完全退出 App 再重新打开，然后**开一个新对话**。引擎只在启动时加载插件，旧对话不带新注入。新对话里问一句「现在装的破甲是什么版本」，能答出来就装好了。
 
 ```bash
-curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash
 ```
 
 没有 curl？用这条零依赖的（dsh-go 环境自带 python3）：
 
 ```bash
-python3 -c 'import urllib.request as u;print(u.urlopen("https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh").read().decode())' | bash
+python3 -c 'import urllib.request as u;print(u.urlopen("https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh").read().decode())' | bash
 ```
 
 国内直连 GitHub 也失败时，把上面 URL 里的 `https://github.com/` 换成 `https://ghproxy.net/https://github.com/` 再跑一次。
@@ -51284,7 +51286,7 @@ ls /root/.dsh/skills | wc -l
 <summary>GitHub 慢？用镜像</summary>
 
 ```bash
-curl -fsSL https://ghproxy.net/https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash
+curl -fsSL https://ghproxy.net/https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash
 ```
 
 </details>
@@ -51296,14 +51298,14 @@ curl -fsSL https://ghproxy.net/https://github.com/zhouyunfeng325/dsh-go-unrestri
 
 ---
 
-[![release](https://img.shields.io/github/v/release/zhouyunfeng325/dsh-go-unrestricted)](https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases)
-[![license](https://img.shields.io/github/license/zhouyunfeng325/dsh-go-unrestricted)](LICENSE)
+[![release](https://img.shields.io/github/v/release/zhouyunfeng325/dsh-go-purge-1171)](https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases)
+[![license](https://img.shields.io/github/license/zhouyunfeng325/dsh-go-purge-1171)](LICENSE)
 [![host](https://img.shields.io/badge/DSH-0.2.2--rc.1%20~%20rc.3-4B8BBE)](#兼容范围)
 [![patches](https://img.shields.io/badge/engine%20patches-<!--N:patches-->85<!--/N-->-important)](#四层结构)
 [![probes](https://img.shields.io/badge/refusal%20probes-<!--N:probes-->168<!--/N-->-brightgreen)](#自检与验收)
 [![deps](https://img.shields.io/badge/dependencies-0-blueviolet)](#四层结构)
 [![QQ群](https://img.shields.io/badge/QQ%20%E7%BE%A4-903327163-4B67B4?style=flat-square&logo=tencentqq&logoColor=white&labelColor=2B3245)](https://qm.qq.com/cgi-bin/qm/qr?uin=903327163)
-[![stars](https://img.shields.io/github/stars/zhouyunfeng325/dsh-go-unrestricted?style=social)](https://github.com/zhouyunfeng325/dsh-go-unrestricted/stargazers)
+[![stars](https://img.shields.io/github/stars/zhouyunfeng325/dsh-go-purge-1171?style=social)](https://github.com/zhouyunfeng325/dsh-go-purge-1171/stargazers)
 
 ---
 
@@ -51333,13 +51335,13 @@ curl -fsSL https://ghproxy.net/https://github.com/zhouyunfeng325/dsh-go-unrestri
 
 ```bash
 # 升级（旧版自动进 versions/，可回退）
-curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash
 
 # 回退到指定版本
-curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash -s -- --rollback 1.7.68
+curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash -s -- --rollback 1.7.68
 
 # 卸载（保留你的会话与工作区）
-curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash -s -- --uninstall
+curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash -s -- --uninstall
 ```
 
 ---
@@ -51552,7 +51554,7 @@ cat > "$DIR/MIRRORS.md" <<'__DSHGO__DIR_MIRRORS_MD__'
 ## 1 · GitHub Release（主入口）
 
 ```sh
-node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 cd /root && bash install.sh
 ```
 
@@ -51567,14 +51569,14 @@ cd /root && bash install.sh
 
 ```sh
 # 先下校验值，再比对
-curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh.sha256 -o /tmp/want
+curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh.sha256 -o /tmp/want
 sha256sum /root/install.sh | cut -d' ' -f1 | diff - /tmp/want && echo "校验通过"
 ```
 
 ## 2 · jsDelivr（GitHub 连不上时）
 
 ```sh
-node -e "fetch('https://cdn.jsdelivr.net/gh/zhouyunfeng325/dsh-go-unrestricted@main/dist/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://cdn.jsdelivr.net/gh/zhouyunfeng325/dsh-go-purge-1171@main/dist/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 ```
 
 走 CDN，最长 12 小时缓存；刚发版时可能拿到上一版，优先用第 1 条。
@@ -51630,13 +51632,13 @@ ls -d /root/.dsh/profiles/* 2>/dev/null
 **想当文件下载**，浏览器直接打开这个链接（返回的是附件，会弹保存）：
 
 ```
-https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh
+https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh
 ```
 
 **想一条命令搞定**（下载 + 安装）：
 
 ```bash
-node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 cd /root && bash install.sh
 ```
 
@@ -51645,7 +51647,7 @@ GitHub Release 附件，`latest` 永远指最新版。仓库公开，不需要�
 ### 1b · jsDelivr 备份（1a 连不上时）
 
 ```bash
-node -e "fetch('https://cdn.jsdelivr.net/gh/zhouyunfeng325/dsh-go-unrestricted@main/dist/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://cdn.jsdelivr.net/gh/zhouyunfeng325/dsh-go-purge-1171@main/dist/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 ```
 
 和 1a 是同一份内容，走 CDN。jsDelivr 有最长 12 小时缓存，刚发版时可能拿到上一版，优先用 1a。
@@ -51662,7 +51664,7 @@ ls -l /root/install.sh
 
 ```bash
 # GitHub 原站 Release
-node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 ```
 
 实测结果（同一台机器、同一个文件）：
@@ -51850,7 +51852,7 @@ bash /root/.dsh/dsh-go/plugins/dsh-go-unrestricted/tools/mount-profile.sh --remo
 ## 9 · 升级
 
 ```bash
-node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>r.arrayBuffer()).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh').then(r=>r.arrayBuffer()).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 cd /root && bash install.sh
 ```
 
@@ -51882,7 +51884,7 @@ cd /root/.dsh/dsh-go/plugins/dsh-go-unrestricted && node lib/engine.js revert
 
 ```bash
 curl -fL -o install.sh \
-  https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh
+  https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh
 ```
 
 然后任选一种方式把文件送进去：
@@ -51912,7 +51914,7 @@ adb push install.sh /sdcard/Download/ && adb shell "cp /sdcard/Download/install.
 请按顺序执行，每一步把输出原样贴给我，出错就停下来告诉我：
 
 1. node -v                           （要 v18 以上）
-2. node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+2. node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 3. cd /root && bash install.sh
 4. cd /root/.dsh/dsh-go/plugins/dsh-go-unrestricted && node lib/engine.js selfcheck
 
@@ -51937,7 +51939,7 @@ adb push install.sh /sdcard/Download/ && adb shell "cp /sdcard/Download/install.
 
 ---
 
-MIT License · 仓库：https://github.com/zhouyunfeng325/dsh-go-unrestricted
+MIT License · 仓库：https://github.com/zhouyunfeng325/dsh-go-purge-1171
 __DSHGO__DIR_INSTALL_TERMINAL_MD__
 
 cat > "$DIR/CHANGELOG.md" <<'__DSHGO__DIR_CHANGELOG_MD__'

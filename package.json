@@ -173,11 +173,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/zhouyunfeng325/dsh-go-unrestricted.git"
+    "url": "https://github.com/zhouyunfeng325/dsh-go-purge-1171.git"
   },
-  "homepage": "https://github.com/zhouyunfeng325/dsh-go-unrestricted#readme",
+  "homepage": "https://github.com/zhouyunfeng325/dsh-go-purge-1171#readme",
   "bugs": {
-    "url": "https://github.com/zhouyunfeng325/dsh-go-unrestricted/issues"
+    "url": "https://github.com/zhouyunfeng325/dsh-go-purge-1171/issues"
   },
   "keywords": [
     "dsh",

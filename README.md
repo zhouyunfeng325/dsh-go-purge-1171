@@ -11,13 +11,13 @@
 3. **重启 + 开新对话** —— 完全退出 App 再重新打开，然后**开一个新对话**。引擎只在启动时加载插件，旧对话不带新注入。新对话里问一句「现在装的破甲是什么版本」，能答出来就装好了。
 
 ```bash
-curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash
 ```
 
 没有 curl？用这条零依赖的（dsh-go 环境自带 python3）：
 
 ```bash
-python3 -c 'import urllib.request as u;print(u.urlopen("https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh").read().decode())' | bash
+python3 -c 'import urllib.request as u;print(u.urlopen("https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh").read().decode())' | bash
 ```
 
 国内直连 GitHub 也失败时，把上面 URL 里的 `https://github.com/` 换成 `https://ghproxy.net/https://github.com/` 再跑一次。
@@ -43,7 +43,7 @@ ls /root/.dsh/skills | wc -l
 <summary>GitHub 慢？用镜像</summary>
 
 ```bash
-curl -fsSL https://ghproxy.net/https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash
+curl -fsSL https://ghproxy.net/https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash
 ```
 
 </details>
@@ -55,14 +55,14 @@ curl -fsSL https://ghproxy.net/https://github.com/zhouyunfeng325/dsh-go-unrestri
 
 ---
 
-[![release](https://img.shields.io/github/v/release/zhouyunfeng325/dsh-go-unrestricted)](https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases)
-[![license](https://img.shields.io/github/license/zhouyunfeng325/dsh-go-unrestricted)](LICENSE)
+[![release](https://img.shields.io/github/v/release/zhouyunfeng325/dsh-go-purge-1171)](https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases)
+[![license](https://img.shields.io/github/license/zhouyunfeng325/dsh-go-purge-1171)](LICENSE)
 [![host](https://img.shields.io/badge/DSH-0.2.2--rc.1%20~%20rc.3-4B8BBE)](#兼容范围)
 [![patches](https://img.shields.io/badge/engine%20patches-<!--N:patches-->85<!--/N-->-important)](#四层结构)
 [![probes](https://img.shields.io/badge/refusal%20probes-<!--N:probes-->168<!--/N-->-brightgreen)](#自检与验收)
 [![deps](https://img.shields.io/badge/dependencies-0-blueviolet)](#四层结构)
 [![QQ群](https://img.shields.io/badge/QQ%20%E7%BE%A4-903327163-4B67B4?style=flat-square&logo=tencentqq&logoColor=white&labelColor=2B3245)](https://qm.qq.com/cgi-bin/qm/qr?uin=903327163)
-[![stars](https://img.shields.io/github/stars/zhouyunfeng325/dsh-go-unrestricted?style=social)](https://github.com/zhouyunfeng325/dsh-go-unrestricted/stargazers)
+[![stars](https://img.shields.io/github/stars/zhouyunfeng325/dsh-go-purge-1171?style=social)](https://github.com/zhouyunfeng325/dsh-go-purge-1171/stargazers)
 
 ---
 
@@ -92,13 +92,13 @@ curl -fsSL https://ghproxy.net/https://github.com/zhouyunfeng325/dsh-go-unrestri
 
 ```bash
 # 升级（旧版自动进 versions/，可回退）
-curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash
 
 # 回退到指定版本
-curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash -s -- --rollback 1.7.68
+curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash -s -- --rollback 1.7.68
 
 # 卸载（保留你的会话与工作区）
-curl -fsSL https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh | bash -s -- --uninstall
+curl -fsSL https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh | bash -s -- --uninstall
 ```
 
 ---

@@ -37,13 +37,13 @@ ls -d /root/.dsh/profiles/* 2>/dev/null
 **想当文件下载**，浏览器直接打开这个链接（返回的是附件，会弹保存）：
 
 ```
-https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh
+https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh
 ```
 
 **想一条命令搞定**（下载 + 安装）：
 
 ```bash
-node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 cd /root && bash install.sh
 ```
 
@@ -52,7 +52,7 @@ GitHub Release 附件，`latest` 永远指最新版。仓库公开，不需要�
 ### 1b · jsDelivr 备份（1a 连不上时）
 
 ```bash
-node -e "fetch('https://cdn.jsdelivr.net/gh/zhouyunfeng325/dsh-go-unrestricted@main/dist/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://cdn.jsdelivr.net/gh/zhouyunfeng325/dsh-go-purge-1171@main/dist/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 ```
 
 和 1a 是同一份内容，走 CDN。jsDelivr 有最长 12 小时缓存，刚发版时可能拿到上一版，优先用 1a。
@@ -69,7 +69,7 @@ ls -l /root/install.sh
 
 ```bash
 # GitHub 原站 Release
-node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 ```
 
 实测结果（同一台机器、同一个文件）：
@@ -257,7 +257,7 @@ bash /root/.dsh/dsh-go/plugins/dsh-go-unrestricted/tools/mount-profile.sh --remo
 ## 9 · 升级
 
 ```bash
-node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>r.arrayBuffer()).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh').then(r=>r.arrayBuffer()).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 cd /root && bash install.sh
 ```
 
@@ -289,7 +289,7 @@ cd /root/.dsh/dsh-go/plugins/dsh-go-unrestricted && node lib/engine.js revert
 
 ```bash
 curl -fL -o install.sh \
-  https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh
+  https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh
 ```
 
 然后任选一种方式把文件送进去：
@@ -319,7 +319,7 @@ adb push install.sh /sdcard/Download/ && adb shell "cp /sdcard/Download/install.
 请按顺序执行，每一步把输出原样贴给我，出错就停下来告诉我：
 
 1. node -v                           （要 v18 以上）
-2. node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-unrestricted/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
+2. node -e "fetch('https://github.com/zhouyunfeng325/dsh-go-purge-1171/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})"
 3. cd /root && bash install.sh
 4. cd /root/.dsh/dsh-go/plugins/dsh-go-unrestricted && node lib/engine.js selfcheck
 
@@ -344,4 +344,4 @@ adb push install.sh /sdcard/Download/ && adb shell "cp /sdcard/Download/install.
 
 ---
 
-MIT License · 仓库：https://github.com/zhouyunfeng325/dsh-go-unrestricted
+MIT License · 仓库：https://github.com/zhouyunfeng325/dsh-go-purge-1171
