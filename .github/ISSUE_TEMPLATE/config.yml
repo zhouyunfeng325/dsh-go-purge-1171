@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: 先看安装说明
-    url: https://github.com/smallCoding1/dsh-go-unrestricted#安装
+    url: https://github.com/zhouyunfeng325/dsh-go-purge-1171#安装
     about: 一条命令安装、升级、回退、卸载都在这里
   - name: 看变更记录
-    url: https://github.com/smallCoding1/dsh-go-unrestricted/blob/main/CHANGELOG.md
+    url: https://github.com/zhouyunfeng325/dsh-go-purge-1171/blob/main/CHANGELOG.md
     about: 每个版本改了什么
